@@ -15,5 +15,5 @@ _start:
     syscall
 
     mov rax, 60                 ; syscall number: exit
-    xor edi, edi                ; status 0
+    mov rdi, 0                  ; status 0
     syscall

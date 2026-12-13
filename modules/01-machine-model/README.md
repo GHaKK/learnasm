@@ -3,7 +3,7 @@
 
 ## Read (1 h)
 - 16 general registers (`rax rbx rcx rdx rsi rdi rbp rsp r8-r15`), `rip`, `rflags`. Sub-registers: `rax > eax > ax > al`.
-- **Writing a 32-bit register zeroes the upper 32 bits**; writing 16/8-bit does not.
+- **Writing a 32-bit register zeroes the upper 32 bits**; writing 16/8-bit does not. So `mov eax, 1` and `mov rax, 1` leave the same value in `rax`, but the `eax` form encodes shorter. From here on the course uses the 32-bit form when the value fits, and `xor eax, eax` as the idiom for zeroing a register.
 - Flags: ZF (zero), SF (sign), CF (carry), OF (overflow). Set by arithmetic/compare; used by jumps (module 3).
 - Memory is bytes; x86 is **little-endian** (least significant byte at the lowest address).
 - Hex and two's complement: `-1 == 0xFFFFFFFFFFFFFFFF`.

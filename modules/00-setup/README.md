@@ -22,4 +22,4 @@ Complete [labs/hello.asm](labs/hello.asm); verify with `make check LAB=modules/0
 What are `rax`, `rdi`, `rsi`, `rdx` for a `write` call? Why does `_start` need an `exit` syscall?
 
 ## Resources
-Intel instruction reference <https://www.felixcloutier.com/x86/>, Linux syscall table (search "linux syscall table x86_64").
+Instruction reference (from the Intel SDM) <https://www.felixcloutier.com/x86/>, Linux syscall table (search "linux syscall table x86_64").
