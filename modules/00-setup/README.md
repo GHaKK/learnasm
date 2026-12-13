@@ -9,8 +9,11 @@
 
 ## Do (1 h)
 1. Follow [SETUP.md](../../SETUP.md).
-2. Build and run [hello.asm](examples/hello.asm) and [exit42.asm](examples/exit42.asm) (`echo $?`).
-3. Open `hello` in gdb: `break _start`, `run`, `stepi`, `info registers`.
+2. Build and run [hello.asm](examples/hello.asm) by hand once, to see the two steps:
+   `nasm -felf64 -g -F dwarf modules/00-setup/examples/hello.asm -o hello.o && ld -o hello hello.o && ./hello`
+   After that, use `make build FILE=...`, which does the same into `build/`.
+3. Build and run [exit42.asm](examples/exit42.asm), then `echo $?`.
+4. Open `build/hello` in gdb: `break _start`, `run`, `stepi`, `info registers`.
 
 ## Lab (2 h)
 Complete [labs/hello.asm](labs/hello.asm); verify with `make check LAB=modules/00-setup/labs/hello.asm`.

@@ -1,6 +1,6 @@
 # Learn x86-64 Assembly (NASM, Intel syntax)
 
-A 12-week, hands-on course for programmers who know C/C++ and want to read and write x86-64 assembly on Linux, with a reverse-engineering and security focus.
+A hands-on course (a setup week plus 12 weekly modules) for programmers who know C/C++ and want to read and write x86-64 assembly on Linux, with a reverse-engineering and security focus.
 
 - **Pace:** ~4 hours/week (1 h reading, 1 h guided examples, 2 h labs)
 - **Tools:** `nasm`, `ld`, `gcc`, `gdb`, `make` (see [SETUP.md](SETUP.md))
@@ -9,6 +9,7 @@ A 12-week, hands-on course for programmers who know C/C++ and want to read and w
 ## How to use
 ```sh
 make check LAB=modules/00-setup/labs/hello.asm   # check your own lab
+make build FILE=modules/00-setup/examples/hello.asm  # build into build/ to run or debug: gdb build/hello
 make test                                        # build all examples, verify all solutions (maintainers/CI)
 ```
 
@@ -32,7 +33,7 @@ make test                                        # build all examples, verify al
 Progress tracker: copy the table into your notes and tick modules off as you finish them.
 
 ## Core references
-- Intel SDM and instruction reference: <https://www.felixcloutier.com/x86/>
+- Instruction reference (from the Intel SDM): <https://www.felixcloutier.com/x86/>
 - System V AMD64 ABI, Linux syscall table, Compiler Explorer (<https://godbolt.org>)
 - Books: Ray Seyfarth, *Introduction to 64-Bit Assembly Programming for Linux and OS X*; Dennis Andriesse, *Practical Binary Analysis*
 - Practice: <https://pwn.college>, <https://crackmes.one>, OverTheWire Narnia/Behemoth

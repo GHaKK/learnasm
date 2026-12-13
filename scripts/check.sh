@@ -14,5 +14,19 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 nasm -felf64 -g -F dwarf "$src" -o "$tmp/$name.o"
 ld -o "$tmp/$name" "$tmp/$name.o"
 if [[ ! -f $exp ]]; then echo "BUILD OK  $src"; exit 0; fi
-timeout 5 "$tmp/$name" </dev/null >"$tmp/out.txt" || true
-if diff -u "$exp" "$tmp/out.txt"; then echo "PASS      $src"; else echo "FAIL      $src"; exit 1; fi
+set +e
+{ timeout 5 "$tmp/$name" </dev/null >"$tmp/out.txt"; } 2>/dev/null
+rc=$?
+set -e
+ok=1
+if ! diff -u --label expected --label "your output" "$exp" "$tmp/out.txt"; then ok=0; fi
+if (( rc == 124 )); then
+  echo "hint: program ran for more than 5 s (infinite loop?)"; ok=0
+elif (( rc == 126 )); then
+  echo "hint: program could not be executed (is .text still empty?)"; ok=0
+elif (( rc > 128 )); then
+  echo "hint: program crashed with SIG$(kill -l $((rc - 128))) (missing exit syscall, or bad memory access?)"; ok=0
+elif (( rc != 0 )); then
+  echo "hint: program exited with status $rc, expected 0"; ok=0
+fi
+if (( ok )); then echo "PASS      $src"; else echo "FAIL      $src"; exit 1; fi

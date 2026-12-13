@@ -9,10 +9,10 @@
 - Hex and two's complement: `-1 == 0xFFFFFFFFFFFFFFFF`.
 
 ## Do (1 h)
-Build [regs.asm](examples/regs.asm) with `-g -F dwarf`, step with `stepi`, and predict `rax` after each line before looking.
+Build [regs.asm](examples/regs.asm) with `make build FILE=modules/01-machine-model/examples/regs.asm`, run `gdb build/regs`, step with `stepi`, and predict `rax` after each line before looking.
 
 ## Lab (2 h)
-[labs/bytes.asm](labs/bytes.asm). Inspect the buffer with `x/4xb &buf` in gdb. Do the bonus: one `mov dword`.
+[labs/bytes.asm](labs/bytes.asm). Build it with `make build`, then inspect the buffer with `x/4xb &buf` in gdb. Do the bonus: one `mov dword`.
 
 ## Check yourself
 What is `rax` after `mov rax,-1` then `mov eax, 5`? Where does byte `0x0A` end up when you `mov dword [buf], 0x0A434241`?

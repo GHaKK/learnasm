@@ -11,7 +11,7 @@
 Step through [arith.asm](examples/arith.asm); check `rcx`, `rax`, `rdx` with `p $rax`, `p/x $rdx`.
 
 ## Lab (2 h)
-[labs/printnum.asm](labs/printnum.asm): integer to decimal ASCII. Bonus: handle 0 and print 9876543210.
+[labs/printnum.asm](labs/printnum.asm): integer to decimal ASCII. Bonus: print 9876543210, then a negative number such as -42 (hint: `neg`, and print the `-` yourself).
 
 ## Check yourself
 Why `xor edx, edx` before `div`? What does `lea rcx, [rax+rax*2]` compute?
