@@ -1,0 +1,18 @@
+# Module 01: The machine model (week 1)
+**Goal:** know what registers, flags and memory are, and read them in gdb.
+
+## Read (1 h)
+- 16 general registers (`rax rbx rcx rdx rsi rdi rbp rsp r8-r15`), `rip`, `rflags`. Sub-registers: `rax > eax > ax > al`.
+- **Writing a 32-bit register zeroes the upper 32 bits**; writing 16/8-bit does not.
+- Flags: ZF (zero), SF (sign), CF (carry), OF (overflow). Set by arithmetic/compare; used by jumps (module 3).
+- Memory is bytes; x86 is **little-endian** (least significant byte at the lowest address).
+- Hex and two's complement: `-1 == 0xFFFFFFFFFFFFFFFF`.
+
+## Do (1 h)
+Build [regs.asm](examples/regs.asm) with `-g -F dwarf`, step with `stepi`, and predict `rax` after each line before looking.
+
+## Lab (2 h)
+[labs/bytes.asm](labs/bytes.asm). Inspect the buffer with `x/4xb &buf` in gdb. Do the bonus: one `mov dword`.
+
+## Check yourself
+What is `rax` after `mov rax,-1` then `mov eax, 5`? Where does byte `0x0A` end up when you `mov dword [buf], 0x0A434241`?
